@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav Gaming</title>
+<style>
+body{background:#101827;color:white;text-align:center;font-family:Arial;padding:20px}
+.game{background:#1e293b;padding:25px;border-radius:18px;max-width:360px;margin:auto}
+button{display:block;width:100%;padding:15px;margin:12px 0;border:0;border-radius:10px;background:#16a34a;color:white;font-size:18px}
+</style>
+</head>
+<body>
+<h1>🎮 AARAV GAMING</h1>
+<div class="game">
+<h2>Tap Challenge</h2>
+<h3>SCORE: <span id="score">0</span></h3>
+<h3>TIME: <span id="time">30</span></h3>
+<button onclick="startGame()">START GAME</button>
+<button onclick="tapGame()">TAP HERE!</button>
+<button onclick="shareGame()">SHARE GAME</button>
+<button onclick="downloadGame()">DOWNLOAD GAME</button>
+<p id="message">Ready to play?</p>
+</div>
+<script>
+let score=0,time=30,timer=null,playing=false;
+function startGame(){
+clearInterval(timer);score=0;time=30;playing=true;update();
+document.getElementById("message").innerText="Game Started!";
+timer=setInterval(()=>{
+time--;update();
+if(time<=0){clearInterval(timer);playing=false;
+document.getElementById("message").innerText="Game Over! Score: "+score;}
+},1000);
+}
+function tapGame(){if(!playing)return;score++;update();}
+function update(){
+document.getElementById("score").innerText=score;
+document.getElementById("time").innerText=time;
+}
+async function shareGame(){
+const url="https://aaravgame2026.github.io/aarav-gaming-/";
+if(navigator.share){
+try{await navigator.share({title:"Aarav Gaming",text:"Play my game!",url:url});}catch(e){}
+}else{
+try{await navigator.clipboard.writeText(url);alert("Link copied!");}
+catch(e){alert(url);}
+}
+}
+function downloadGame(){
+const blob=new Blob([document.documentElement.outerHTML],{type:"text/html"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="Aarav-Gaming.html";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
