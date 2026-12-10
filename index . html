@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarav Gaming</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding: 30px;
+}
+.game {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 350px;
+  margin: auto;
+}
+input {
+  padding: 12px;
+  width: 100px;
+  font-size: 20px;
+}
+button {
+  background: #16a34a;
+  color: white;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  margin: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 AARAV GAMING</h1>
+
+<div class="game">
+<h2>Number Guess Game</h2>
+<p>1 se 10 ke beech number guess karo!</p>
+
+<input id="guess" type="number" min="1" max="10">
+<br>
+<button onclick="play()">PLAY</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+let answer = Math.floor(Math.random()*10)+1;
+
+function play() {
+let guess = Number(document.getElementById("guess").value);
+
+if(guess < 1 || guess > 10) {
+document.getElementById("result").innerText =
+"1 se 10 tak number dalo!";
+}
+else if(guess === answer) {
+document.getElementById("result").innerText =
+"🎉 YOU WIN!";
+}
+else {
+document.getElementById("result").innerText =
+"Try Again! Number was " + answer;
+}
+}
+</script>
+
+</body>
+</html>
