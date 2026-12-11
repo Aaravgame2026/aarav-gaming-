@@ -1,0 +1,9 @@
+
+{
+  "name": "Aarav Gaming",
+  "short_name": "Aarav Game",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080820",
+  "theme_color": "#080820"
+}
